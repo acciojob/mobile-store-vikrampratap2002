@@ -27,21 +27,19 @@ function App() {
     setProducts((prev) => [...prev, newProduct]);
   };
 
-  const updateProduct = (updatedProduct) => {
-    setProducts((prev) =>
-      prev.map((product) =>
-        product.id === updatedProduct.id
-          ? updatedProduct
-          : product
-      )
-    );
-  };
+ const updateProduct = (updatedProduct) => {
+  setProducts((prevProducts) =>
+    prevProducts.map((product) =>
+      product.id === updatedProduct.id ? updatedProduct : product
+    )
+  );
+};
 
-  const deleteProduct = (id) => {
-    setProducts((prev) =>
-      prev.filter((product) => product.id !== id)
-    );
-  };
+const deleteProduct = (productId) => {
+  setProducts((prevProducts) =>
+    prevProducts.filter((product) => product.id !== productId)
+  );
+};
 
   return (
     <ProductContext.Provider
@@ -62,10 +60,15 @@ function App() {
           <Route exact path="/" component={ProductList} />
 
           <Route
-            exact
-            path="/products/:id"
-            component={ProductDetails}
-          />
+  path="/admin/products/:id"
+  render={(props) => (
+    <ProductDetails
+      {...props}
+      updateProduct={updateProduct}
+      deleteProduct={deleteProduct}
+    />
+  )}
+/>
 
           <Route
             exact

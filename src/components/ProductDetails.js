@@ -6,53 +6,47 @@ function ProductDetails() {
   const { id } = useParams();
   const history = useHistory();
 
-  const {
-    products,
-    updateProduct,
-    deleteProduct
-  } = useContext(ProductContext);
+  const { products, updateProduct, deleteProduct } = useContext(ProductContext);
 
-  const product = products.find(
-    (p) => String(p.id) === String(id)
-  );
+  const product = products.find((p) => String(p.id) === String(id));
 
   const [formData, setFormData] = useState(
     product || {
       title: "",
       description: "",
       image: "",
-      price: ""
-    }
+      price: "",
+    },
   );
 
   if (!product) {
     return <h2>Product not found</h2>;
   }
 
-  const isAdminEdit = history.location.pathname.startsWith(
-    "/admin/products/"
-  );
+  const isAdminEdit = history.location.pathname.startsWith("/admin/products/");
 
   const handleChange = (e) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
   const handleSave = () => {
     updateProduct({
-      ...formData,
-      id: product.id,
-      price: Number(formData.price)
+      ...product,
+      title,
+      description,
+      image,
+      price,
     });
 
-    history.push("/admin");
+    history.push("/");
   };
 
   const handleDelete = () => {
     deleteProduct(product.id);
-    history.push("/admin");
+    history.push("/");
   };
 
   if (isAdminEdit) {
@@ -91,19 +85,8 @@ function ProductDetails() {
           onChange={handleChange}
         />
 
-        <button
-          className="btn float-right"
-          onClick={handleDelete}
-        >
-          Delete
-        </button>
-
-        <button
-          className="btn float-right"
-          onClick={handleSave}
-        >
-          Save
-        </button>
+        <button onClick={handleDelete}>Delete</button>
+        <button onClick={handleSave}>Save</button>
       </div>
     );
   }
@@ -117,10 +100,7 @@ function ProductDetails() {
         <p>Price: {product.price} Rs</p>
         <p>Desc: {product.description}</p>
 
-        <button
-          className="btn"
-          onClick={() => history.push("/")}
-        >
+        <button className="btn" onClick={() => history.push("/")}>
           Other products
         </button>
       </div>
